@@ -1,0 +1,39 @@
+{
+  "name": "searchman",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./out/main/index.mjs",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "postinstall": "install-electron --no"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fluentui/react-components": "^9.75.3",
+    "@fluentui/react-icons": "^2.0.348",
+    "ini": "^7.0.0",
+    "lz4-napi": "^2.10.0",
+    "ps-list": "^9.0.0",
+    "react": "19",
+    "react-dom": "19",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/ini": "^4.1.1",
+    "@types/lz4js": "^0.2.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@vitejs/plugin-react": "5",
+    "electron": "^45.8.2",
+    "electron-vite": "6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "7"
+  }
+}

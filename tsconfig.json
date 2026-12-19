@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    // JavaScript target version.
+    "target": "ES2022",
+
+    // Available JavaScript and browser APIs.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+
+    // Module system and resolution for Vite.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
+    // React JSX transformation.
+    "jsx": "react-jsx",
+
+    // Enable strict type checking.
+    "strict": true,
+
+    // CommonJS interoperability.
+    "esModuleInterop": true,
+
+    // Skip type checking of dependency declaration files.
+    "skipLibCheck": true,
+
+    // Let Vite handle code generation.
+    "noEmit": true,
+
+    // Ensure compatibility with independent file compilation.
+    "isolatedModules": true,
+
+    // Enable imports of JSON files.
+    "resolveJsonModule": true,
+  },
+
+  "include": ["src", "scripts", "tests", "electron.vite.config.ts"],
+
+  "exclude": ["node_modules", "out"],
+}

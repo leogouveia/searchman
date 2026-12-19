@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Debug Interop",
+    "adapter": "JavaScript",
+    "request": "launch",
+    "type": "pwa-node",
+    "runtimeExecutable": "node",
+
+    // Use tsx to execute TypeScript directly.
+    "runtimeArgs": ["--import", "tsx"],
+
+    "program": "$ZED_WORKTREE_ROOT/scripts/interop.ts",
+    "cwd": "$ZED_WORKTREE_ROOT",
+
+    "sourceMaps": true,
+  },
+]

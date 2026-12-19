@@ -1,0 +1,16 @@
+# Dependências e saída do Electron Vite
+/node_modules/
+/out/
+
+# Estado local do Devbox e do direnv
+/.devbox/
+/.direnv/
+
+# Variáveis de ambiente locais
+/.env
+/.env.local
+/.env.*.local
+
+# Arquivos de busca gerados ou copiados para testes locais
+/search.*.mozlz4
+/search.json.mozlz4.new
