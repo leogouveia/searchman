@@ -15,11 +15,14 @@ import {
 import { useSidebarStyles } from "./Sidebar.styles";
 import { bundleIcon } from "@fluentui/react-icons/headless";
 
+// Create icon components once, preserving their identity
+// across Sidebar renders.
+const Library = bundleIcon(Library20Filled, Library20Regular);
+const Person = bundleIcon(Person20Filled, Person20Regular);
+const Globe = bundleIcon(Globe20Filled, Globe20Regular);
+
 export default function Sidebar() {
   const styles = useSidebarStyles();
-  const Library = bundleIcon(Library20Filled, Library20Regular);
-  const Person = bundleIcon(Person20Filled, Person20Regular);
-  const Globe = bundleIcon(Globe20Filled, Globe20Regular);
 
   return (
     <NavDrawer
