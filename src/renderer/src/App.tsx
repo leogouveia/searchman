@@ -27,6 +27,8 @@ export default function App() {
   return (
     <div className={styles.root}>
       <Header
+        searchQuery={enginesVM.searchQuery}
+        onSearchQueryChange={enginesVM.setSearchQuery}
         trailing={
           <ProfileSelector
             profiles={profilesVM.profiles}
@@ -40,7 +42,7 @@ export default function App() {
         <Sidebar />
         <Body>
           <EngineList
-            engines={enginesVM.engines}
+            engines={enginesVM.visibleEngines}
             selectedEngineId={enginesVM.selectedEngineId}
             onSelectionChange={enginesVM.selectEngine}
             onEditEngine={editorVM.openEdit}

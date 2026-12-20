@@ -11,9 +11,16 @@ import { useHeaderStyles } from "./Header.styles";
 interface HeaderProps {
   trailing?: ReactNode;
   onNewEngine: () => void;
+  searchQuery: string;
+  onSearchQueryChange: (query: string) => void;
 }
 
-export default function Header({ trailing, onNewEngine }: HeaderProps) {
+export default function Header({
+  trailing,
+  onNewEngine,
+  searchQuery,
+  onSearchQueryChange,
+}: HeaderProps) {
   const styles = useHeaderStyles();
   return (
     <header className={styles.root}>
@@ -31,6 +38,8 @@ export default function Header({ trailing, onNewEngine }: HeaderProps) {
         aria-label="Search engines"
         placeholder="Search engines..."
         contentBefore={<Search24Regular />}
+        value={searchQuery}
+        onChange={(_, data) => onSearchQueryChange(data.value)}
       />
       <div className={styles.trailing}>{trailing}</div>
     </header>

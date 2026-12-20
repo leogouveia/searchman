@@ -18,6 +18,7 @@
     "@fluentui/react-icons": "^2.0.348",
     "ini": "^7.0.0",
     "lz4-napi": "^2.10.0",
+    "match-sorter": "^8.4.0",
     "ps-list": "^9.0.0",
     "react": "19",
     "react-dom": "19",

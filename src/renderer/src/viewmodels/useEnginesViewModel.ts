@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { searchEngines } from "../../../domain/search-engine-filter";
 
 import type { BrowserProfile } from "../../../domain/browser-profile";
 import type {
@@ -28,6 +29,8 @@ export function useEnginesViewModel(profile: BrowserProfile | null) {
   const [pendingDeletionId, setPendingDeletionId] = useState<string | null>(
     null,
   );
+
+  const [searchQuery, setSearchQuery] = useState("");
 
   /**
    * Reload engines whenever the selected profile changes.
@@ -83,6 +86,10 @@ export function useEnginesViewModel(profile: BrowserProfile | null) {
 
   // Prefer the draft whenever there are pending changes.
   const engines = current?.draftEngines ?? current?.engines ?? [];
+
+  // Derive the visible collection without modifying
+  // the original or draft search engines.
+  const visibleEngines = searchEngines(engines, searchQuery);
 
   const hasChanges = current?.draftEngines != null;
   const canEdit = current !== null && current.error === null;
@@ -257,6 +264,10 @@ export function useEnginesViewModel(profile: BrowserProfile | null) {
     selectedEngine,
     selectedEngineId: selectedEngine?.id ?? null,
     selectEngine: setSelectedEngineId,
+
+    visibleEngines,
+    searchQuery,
+    setSearchQuery,
 
     isLoading: profile !== null && current === null,
     error: current?.error ?? null,
