@@ -23,8 +23,8 @@ export default function Header({
 }: HeaderProps) {
   const styles = useHeaderStyles();
   return (
-    <header className={styles.root}>
-      <Toolbar aria-label="Search engine commands">
+    <header className={styles.root} data-window-drag>
+      <Toolbar aria-label="Search engine commands" data-window-no-drag>
         <ToolbarButton
           appearance="primary"
           icon={<Add24Regular />}
@@ -34,6 +34,7 @@ export default function Header({
         </ToolbarButton>
       </Toolbar>
       <Input
+        data-window-no-drag
         className={styles.searchEngines}
         aria-label="Search engines"
         placeholder="Search engines..."
@@ -41,7 +42,10 @@ export default function Header({
         value={searchQuery}
         onChange={(_, data) => onSearchQueryChange(data.value)}
       />
-      <div className={styles.trailing}>{trailing}</div>
+
+      <div className={styles.trailing} data-window-no-drag>
+        {trailing}
+      </div>
     </header>
   );
 }

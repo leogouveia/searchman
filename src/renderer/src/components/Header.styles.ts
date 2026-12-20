@@ -13,11 +13,11 @@ export const useHeaderStyles = makeStyles({
     paddingLeft: tokens.spacingHorizontalM,
     paddingRight: tokens.spacingHorizontalM,
 
-    backgroundColor: tokens.colorNeutralBackground2,
+    backgroundColor: "transparent",
 
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: tokens.colorNeutralStroke2,
+    // borderBottomWidth: "1px",
+    // borderBottomStyle: "solid",
+    // borderBottomColor: tokens.colorNeutralStroke2,
   },
   searchEngines: {
     flex: 1,
@@ -25,11 +25,17 @@ export const useHeaderStyles = makeStyles({
   trailing: {
     display: "flex",
     alignItems: "center",
+    gap: tokens.spacingHorizontalM,
     marginLeft: "auto",
   },
   actions: {
     display: "flex",
     alignItems: "center",
     gap: tokens.spacingHorizontalXS,
+  },
+  dragArea: {
+    width: "48px",
+    alignSelf: "stretch",
+    flexShrink: 0,
   },
 });

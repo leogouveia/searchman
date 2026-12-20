@@ -1,0 +1,57 @@
+/* GNOME-inspired appearance. */
+
+.wc-controls[data-appearance="gnome"] {
+  --wc-button-width: 28px;
+  --wc-button-height: 28px;
+  --wc-button-radius: 50%;
+  --wc-button-gap: 6px;
+
+  --wc-background: rgba(128, 128, 128, 0.16);
+  --wc-hover-background: rgba(128, 128, 128, 0.3);
+
+  --wc-close-hover-background: #c42b1c;
+}
+
+/* Windows-inspired appearance. */
+
+.wc-controls[data-appearance="windows"] {
+  --wc-button-width: 46px;
+  --wc-button-height: 32px;
+  --wc-button-radius: 0px;
+  --wc-button-gap: 0px;
+}
+
+/* macOS-inspired appearance. */
+
+.wc-controls[data-appearance="macos"] {
+  --wc-button-width: 14px;
+  --wc-button-height: 14px;
+  --wc-button-radius: 50%;
+  --wc-button-gap: 8px;
+}
+
+.wc-controls[data-appearance="macos"] .wc-button[data-action="close"] {
+  background: #ed655d;
+}
+
+.wc-controls[data-appearance="macos"] .wc-button[data-action="minimize"] {
+  background: #e9b94e;
+}
+
+.wc-controls[data-appearance="macos"]
+  .wc-button:is([data-action="maximize"], [data-action="restore"]) {
+  background: #50bd67;
+}
+
+/* Reveal macOS-style symbols on interaction. */
+
+.wc-controls[data-appearance="macos"] .wc-icon {
+  opacity: 0;
+  transform: scale(0.7);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.wc-controls[data-appearance="macos"]:hover .wc-icon,
+.wc-controls[data-appearance="macos"]:focus-within .wc-icon {
+  opacity: 1;
+}

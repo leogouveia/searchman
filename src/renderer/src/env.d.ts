@@ -7,6 +7,7 @@ import type { SearchmanAPI } from "../../shared/searchman-api";
 declare global {
   interface Window {
     searchman: SearchmanAPI;
+    windowChrome: WindowChromeAPI;
   }
 }
 

@@ -11,6 +11,10 @@ export const useBodyStyles = makeStyles({
 
     backgroundColor: tokens.colorNeutralBackground1,
     overflow: "hidden",
+
+    borderRadius: tokens.borderRadiusXLarge,
+    marginRight: tokens.spacingHorizontalS,
+    marginBottom: tokens.spacingVerticalS,
   },
 
   header: {

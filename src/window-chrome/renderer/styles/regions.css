@@ -1,0 +1,20 @@
+/**
+ * Native window dragging regions.
+ *
+ * These attributes can be applied to any HTML element,
+ * regardless of the UI framework used by the application.
+ */
+
+[data-window-drag] {
+  -webkit-app-region: drag;
+  app-region: drag;
+
+  user-select: none;
+}
+
+[data-window-no-drag] {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+
+  user-select: auto;
+}

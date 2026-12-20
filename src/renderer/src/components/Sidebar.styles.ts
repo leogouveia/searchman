@@ -7,7 +7,10 @@ export const useSidebarStyles = makeStyles({
   root: {
     width: "220px",
     flexShrink: 0,
-    backgroundColor: tokens.colorNeutralBackground2,
+    // backgroundColor: tokens.colorNeutralBackground2,
+    // Translucent dark surface.
+    // Inherit the shared translucent surface.
+    backgroundColor: "transparent",
   },
 
   /**

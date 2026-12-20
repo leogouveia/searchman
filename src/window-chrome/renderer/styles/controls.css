@@ -1,0 +1,166 @@
+/* Default design tokens. */
+
+.wc-controls {
+  --wc-button-width: 28px;
+  --wc-button-height: 28px;
+  --wc-button-radius: 4px;
+  --wc-button-gap: 4px;
+
+  --wc-background: transparent;
+  --wc-foreground: inherit;
+
+  --wc-hover-background: rgba(128, 128, 128, 0.18);
+  --wc-active-background: rgba(128, 128, 128, 0.3);
+
+  --wc-close-hover-background: #c42b1c;
+  --wc-close-hover-foreground: #ffffff;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-button-gap);
+
+  flex-shrink: 0;
+
+  color: var(--wc-foreground);
+  user-select: none;
+}
+
+/* Base control button. */
+
+.wc-button {
+  appearance: none;
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--wc-button-width);
+  height: var(--wc-button-height);
+
+  padding: 0;
+  border: 0;
+
+  border-radius: var(--wc-button-radius);
+
+  background: var(--wc-background);
+  color: inherit;
+
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.wc-button:hover:not(:disabled) {
+  background: var(--wc-hover-background);
+}
+
+.wc-button:active:not(:disabled) {
+  background: var(--wc-active-background);
+}
+
+.wc-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.wc-button:disabled {
+  opacity: 0.4;
+}
+
+/* Close button feedback. */
+
+.wc-button[data-action="close"]:hover:not(:disabled) {
+  background: var(--wc-close-hover-background);
+  color: var(--wc-close-hover-foreground);
+}
+
+/* Shared CSS icon container. */
+
+.wc-icon {
+  display: block;
+  position: relative;
+
+  width: 12px;
+  height: 12px;
+
+  pointer-events: none;
+}
+
+/* Minimize icon. */
+
+.wc-icon--minimize::before {
+  content: "";
+
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+
+  height: 1px;
+  background: currentColor;
+}
+
+/* Maximize icon. */
+
+.wc-icon--maximize::before {
+  content: "";
+
+  position: absolute;
+  inset: 1px;
+
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+}
+
+/* Restore icon: two overlapping windows. */
+
+.wc-icon--restore::before,
+.wc-icon--restore::after {
+  content: "";
+
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  box-sizing: border-box;
+}
+
+.wc-icon--restore::before {
+  top: 0;
+  right: 0;
+
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.wc-icon--restore::after {
+  left: 0;
+  bottom: 0;
+
+  border: 1px solid currentColor;
+}
+
+/* Close icon. */
+
+.wc-icon--close::before,
+.wc-icon--close::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: currentColor;
+}
+
+.wc-icon--close::before {
+  transform: rotate(45deg);
+}
+
+.wc-icon--close::after {
+  transform: rotate(-45deg);
+}

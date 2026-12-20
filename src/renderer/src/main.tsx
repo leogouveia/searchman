@@ -16,7 +16,13 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <FluentProvider theme={webDarkTheme} style={{ minHeight: "100vh" }}>
+    <FluentProvider
+      theme={webDarkTheme}
+      style={{
+        minHeight: "100vh", // Allow transparency through the application root.
+        backgroundColor: "transparent",
+      }}
+    >
       <App />
     </FluentProvider>
   </StrictMode>,

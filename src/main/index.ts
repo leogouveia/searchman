@@ -1,6 +1,10 @@
 import { app, BrowserWindow } from "electron";
 import { fileURLToPath } from "node:url";
 import { registerIpcHandlers } from "./ipc";
+import {
+  registerWindowChrome,
+  attachWindowChrome,
+} from "../window-chrome/main/window-chrome";
 /**
  * Creates the main application window and loads the React interface.
  */
@@ -14,10 +18,12 @@ function createWindow(): void {
 
     // Prevent the white flash during initialization.
     show: false,
-    backgroundColor: "#292929",
 
-    // Hide the traditional application menu.
-    autoHideMenuBar: true,
+    titleBarStyle: "hidden",
+    frame: false,
+    transparent: true,
+    hasShadow: false,
+    backgroundColor: "#00000000",
 
     webPreferences: {
       preload: fileURLToPath(new URL("../preload/index.cjs", import.meta.url)),
@@ -44,8 +50,13 @@ function createWindow(): void {
   const rendererUrl = process.env.ELECTRON_RENDERER_URL;
 
   if (!app.isPackaged && rendererUrl) {
+    attachWindowChrome(window, rendererUrl);
     void window.loadURL(rendererUrl);
   } else {
+    const rendererFile = new URL("../renderer/index.html", import.meta.url);
+
+    attachWindowChrome(window, rendererFile.href);
+
     // Production: load the compiled React application.
     void window.loadFile(
       fileURLToPath(new URL("../renderer/index.html", import.meta.url)),
@@ -59,7 +70,7 @@ function createWindow(): void {
 app.whenReady().then(() => {
   // Register backend operations before opening the renderer;
   registerIpcHandlers();
-
+  registerWindowChrome();
   createWindow();
 
   // macOS: reopen the window when activating the application.

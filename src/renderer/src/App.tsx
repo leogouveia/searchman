@@ -10,12 +10,15 @@ import { useEngineEditorViewModel } from "./viewmodels/useEngineEditorViewModel"
 import EngineEditorDialog from "./components/dialogs/EngineEditorDialog/EngineEditorDialog";
 import { Button, Text } from "@fluentui/react-components";
 import DeleteEngineDialog from "./components/dialogs/DeleteEngineDialog/DeleteEngineDialog";
+import { WindowControls, useWindowChrome } from "../../window-chrome/renderer";
 
 /**
  * Root application component.
  */
 export default function App() {
   const styles = useAppStyles();
+
+  const windowVM = useWindowChrome(window.windowChrome);
   const profilesVM = useProfilesViewModel();
 
   const enginesVM = useEnginesViewModel(profilesVM.selectedProfile);
@@ -29,12 +32,16 @@ export default function App() {
       <Header
         searchQuery={enginesVM.searchQuery}
         onSearchQueryChange={enginesVM.setSearchQuery}
+
         trailing={
-          <ProfileSelector
-            profiles={profilesVM.profiles}
-            selectedProfile={profilesVM.selectedProfile}
-            onProfileChange={profilesVM.selectProfile}
-          />
+          <>
+            <ProfileSelector
+              profiles={profilesVM.profiles}
+              selectedProfile={profilesVM.selectedProfile}
+              onProfileChange={profilesVM.selectProfile}
+            />
+            <WindowControls vm={windowVM} appearance="gnome" />
+          </>
         }
         onNewEngine={editorVM.openCreate}
       ></Header>
