@@ -1,6 +1,7 @@
-# Dependências e saída do Electron Vite
+# Dependências e saídas de build e empacotamento
 /node_modules/
 /out/
+/dist/
 
 # Estado local do Devbox e do direnv
 /.devbox/

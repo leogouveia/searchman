@@ -1,5 +1,7 @@
 import { app, BrowserWindow } from "electron";
 import { fileURLToPath } from "node:url";
+import appIconPng from "../../build/icons/512x512.png?asset";
+import appIconIco from "../../build/icon.ico?asset&asarUnpack";
 import { registerIpcHandlers } from "./ipc";
 import {
   registerWindowChrome,
@@ -11,6 +13,7 @@ import {
 function createWindow(): void {
   const window = new BrowserWindow({
     title: "Searchman",
+    icon: process.platform === "win32" ? appIconIco : appIconPng,
     width: 1100,
     height: 750,
     minWidth: 800,
@@ -68,6 +71,15 @@ function createWindow(): void {
  * Initializes the application after Electron is ready.
  */
 app.whenReady().then(() => {
+  if (process.platform === "win32") {
+    app.setAppUserModelId("io.github.leogouveia.searchman");
+  }
+
+  // In development the Dock uses the Electron binary's icon by default.
+  if (process.platform === "darwin" && !app.isPackaged) {
+    app.dock?.setIcon(appIconPng);
+  }
+
   // Register backend operations before opening the renderer;
   registerIpcHandlers();
   registerWindowChrome();

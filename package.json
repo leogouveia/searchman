@@ -1,11 +1,14 @@
 {
   "name": "searchman",
+  "productName": "Searchman",
+  "desktopName": "io.github.leogouveia.searchman.desktop",
   "version": "1.0.0",
   "description": "",
   "main": "./out/main/index.mjs",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
+    "dist": "electron-vite build && electron-builder --publish never",
     "start": "electron-vite preview",
     "postinstall": "install-electron --no"
   },
@@ -13,6 +16,25 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "build": {
+    "appId": "io.github.leogouveia.searchman",
+    "files": [
+      "out/**"
+    ],
+    "mac": {
+      "icon": "build/icon.icns"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "asarUnpack": [
+        "out/main/**/*.ico"
+      ]
+    },
+    "linux": {
+      "icon": "build/icons/",
+      "syncDesktopName": true
+    }
+  },
   "dependencies": {
     "@fluentui/react-components": "^9.75.3",
     "@fluentui/react-icons": "^2.0.348",
@@ -32,6 +54,7 @@
     "@types/react-dom": "19",
     "@vitejs/plugin-react": "5",
     "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "electron-vite": "6",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
