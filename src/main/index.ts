@@ -24,9 +24,18 @@ function createWindow(): void {
 
     titleBarStyle: "hidden",
     frame: false,
-    transparent: true,
     hasShadow: false,
-    backgroundColor: "#00000000",
+
+    ...(process.platform === "win32"
+      ? {
+          backgroundMaterial: "acrylic" as const,
+          transparent: false,
+          backgroundColor: "#00000000",
+        }
+      : {
+          transparent: true,
+          backgroundColor: "#00000000",
+        }),
 
     webPreferences: {
       preload: fileURLToPath(new URL("../preload/index.cjs", import.meta.url)),
