@@ -24,9 +24,13 @@ export const useAppStyles = makeStyles({
     display: "flex",
     flexGrow: 1,
     minHeight: 0,
+    minWidth: 0,
   },
 
+  // Allow content to shrink within the available space.
   body: {
     flex: 1,
+    minWidth: 0,
+    minHeight: 0,
   },
 });

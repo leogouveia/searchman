@@ -3,7 +3,7 @@ import { makeStyles, tokens } from "@fluentui/react-components";
 export const useEngineListItemStyles = makeStyles({
   root: {
     display: "grid",
-    gridTemplateColumns: "32px minmax(0, 1fr) 96px 32px",
+    gridTemplateColumns: "32px minmax(0, 1fr) minmax(0,120px) 32px",
     alignItems: "center",
     columnGap: tokens.spacingHorizontalL,
 
@@ -40,11 +40,6 @@ export const useEngineListItemStyles = makeStyles({
     whiteSpace: "nowrap",
   },
 
-  alias: {
-    color: tokens.colorNeutralForeground2,
-    textAlign: "right",
-  },
-
   iconContainer: {
     display: "flex",
     alignItems: "center",
@@ -55,5 +50,23 @@ export const useEngineListItemStyles = makeStyles({
 
     backgroundColor: "#f5f5f5",
     borderRadius: tokens.borderRadiusMedium,
+  },
+  aliasCell: {
+    width: "180px",
+    minWidth: 0,
+    maxWidth: "100%",
+  },
+
+  alias: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "4px 6px",
+    width: "100%",
+    minWidth: 0,
+    color: tokens.colorNeutralForeground2,
+  },
+
+  aliasItem: {
+    whiteSpace: "nowrap",
   },
 });

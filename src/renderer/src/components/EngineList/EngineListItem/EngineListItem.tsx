@@ -52,8 +52,17 @@ export default function EngineListItem({
           {searchURL?.template}
         </Text>
       </div>
-      <div role="gridcell">
-        <Text className={styles.alias}>{engine.alias}</Text>
+      <div role="gridcell" className={styles.aliasCell}>
+        <div className={styles.alias}>
+          {engine.alias
+            .split(",")
+            .filter(Boolean)
+            .map((alias, index) => (
+              <span key={index} className={styles.aliasItem}>
+                {alias.trim()}
+              </span>
+            ))}
+        </div>
       </div>
       <div role="gridcell">
         <ActionsMenu
