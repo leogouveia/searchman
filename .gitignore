@@ -15,3 +15,4 @@
 # Arquivos de busca gerados ou copiados para testes locais
 /search.*.mozlz4
 /search.json.mozlz4.new
+yarn-error.log
