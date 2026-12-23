@@ -17,6 +17,12 @@ export const useAppStyles = makeStyles({
     "&[data-window-platform='win32']": {
       borderRadius: 0,
     },
+
+    // Apply themed scrollbars to all descendant elements.
+    "& *": {
+      scrollbarWidth: "thin",
+      scrollbarColor: `${tokens.colorNeutralForeground3} transparent`,
+    },
   },
 
   // Horizontal layout containing the sidebar and body.
