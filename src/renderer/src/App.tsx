@@ -40,7 +40,7 @@ export default function App() {
               selectedProfile={profilesVM.selectedProfile}
               onProfileChange={profilesVM.selectProfile}
             />
-            <WindowControls vm={windowVM} appearance="gnome" />
+            <WindowControls vm={windowVM} />
           </>
         }
         onNewEngine={editorVM.openCreate}

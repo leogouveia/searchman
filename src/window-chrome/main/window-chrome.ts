@@ -155,6 +155,12 @@ export function attachWindowChrome(
 
   attachedWindows.set(window, normalizeURL(rendererURL));
 
+  // macOS keeps its native traffic lights visible on hidden-title-bar
+  // windows. Hide them so the rendered controls are not duplicated.
+  if (process.platform === "darwin") {
+    window.setWindowButtonVisibility(false);
+  }
+
   function publishState(): void {
     if (window.isDestroyed() || window.webContents.isDestroyed()) {
       return;
