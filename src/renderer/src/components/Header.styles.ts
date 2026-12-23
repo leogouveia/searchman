@@ -13,6 +13,10 @@ export const useHeaderStyles = makeStyles({
     paddingLeft: tokens.spacingHorizontalM,
     paddingRight: tokens.spacingHorizontalM,
 
+    "&:has(.wc-controls[data-appearance='windows'])": {
+      paddingRight: 0,
+    },
+
     backgroundColor: "transparent",
 
     // borderBottomWidth: "1px",
@@ -27,6 +31,9 @@ export const useHeaderStyles = makeStyles({
     alignItems: "center",
     gap: tokens.spacingHorizontalM,
     marginLeft: "auto",
+    "&:has(> .wc-controls[data-appearance='windows'])": {
+      alignSelf: "stretch",
+    },
   },
   actions: {
     display: "flex",

@@ -31,6 +31,7 @@ export default function ProfileSelector({
   };
   return (
     <Dropdown
+      data-window-no-drag
       aria-label="Browser profile"
       placeholder="Select a profile"
       value={selectedProfile ? getProfileLabel(selectedProfile) : ""}

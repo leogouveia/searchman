@@ -11,11 +11,14 @@ export const useAppStyles = makeStyles({
     height: "100vh",
     overflow: "hidden",
     alignItems: "stretch",
-
-    // Shared translucent application surface.
     backgroundColor: "rgba(32, 32, 32, 0.9)",
     borderRadius: "12px",
+
+    "&[data-window-platform='win32']": {
+      borderRadius: 0,
+    },
   },
+
   // Horizontal layout containing the sidebar and body.
   workspace: {
     display: "flex",

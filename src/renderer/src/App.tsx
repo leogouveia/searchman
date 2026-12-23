@@ -28,7 +28,7 @@ export default function App() {
     enginesVM.updateEngine,
   );
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-window-platform={windowVM.state?.platform}>
       <Header
         searchQuery={enginesVM.searchQuery}
         onSearchQueryChange={enginesVM.setSearchQuery}

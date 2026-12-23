@@ -43,9 +43,7 @@ export default function Header({
         onChange={(_, data) => onSearchQueryChange(data.value)}
       />
 
-      <div className={styles.trailing} data-window-no-drag>
-        {trailing}
-      </div>
+      <div className={styles.trailing}>{trailing}</div>
     </header>
   );
 }

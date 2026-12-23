@@ -19,6 +19,7 @@
   --wc-button-height: 32px;
   --wc-button-radius: 0px;
   --wc-button-gap: 0px;
+  align-self: flex-start;
 }
 
 /* macOS-inspired appearance. */
