@@ -7,21 +7,20 @@ import {
 import { Add24Regular, Search24Regular } from "@fluentui/react-icons";
 import { ReactNode } from "react";
 import { useHeaderStyles } from "./Header.styles";
+import { useEnginesStore } from "../stores/engines.store";
 
 interface HeaderProps {
   trailing?: ReactNode;
   onNewEngine: () => void;
-  searchQuery: string;
-  onSearchQueryChange: (query: string) => void;
 }
 
-export default function Header({
-  trailing,
-  onNewEngine,
-  searchQuery,
-  onSearchQueryChange,
-}: HeaderProps) {
+export default function Header({ trailing, onNewEngine }: HeaderProps) {
   const styles = useHeaderStyles();
+
+  const searchQuery = useEnginesStore((state) => state.searchQuery);
+
+  const setSearchQuery = useEnginesStore((state) => state.setSearchQuery);
+
   return (
     <header className={styles.root} data-window-drag>
       <Toolbar aria-label="Search engine commands" data-window-no-drag>
@@ -40,7 +39,7 @@ export default function Header({
         placeholder="Search engines..."
         contentBefore={<Search24Regular />}
         value={searchQuery}
-        onChange={(_, data) => onSearchQueryChange(data.value)}
+        onChange={(_, data) => setSearchQuery(data.value)}
       />
 
       <div className={styles.trailing}>{trailing}</div>

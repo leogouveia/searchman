@@ -19,27 +19,22 @@ export default function App() {
   const styles = useAppStyles();
 
   const windowVM = useWindowChrome(window.windowChrome);
-  const profilesVM = useProfilesViewModel();
-
-  const enginesVM = useEnginesViewModel(profilesVM.selectedProfile);
+  useProfilesViewModel();
+  const enginesVM = useEnginesViewModel();
 
   const editorVM = useEngineEditorViewModel(
     enginesVM.addEngine,
     enginesVM.updateEngine,
   );
   return (
-    <div className={styles.root} data-window-platform={windowVM.state?.platform}>
+    <div
+      className={styles.root}
+      data-window-platform={windowVM.state?.platform}
+    >
       <Header
-        searchQuery={enginesVM.searchQuery}
-        onSearchQueryChange={enginesVM.setSearchQuery}
-
         trailing={
           <>
-            <ProfileSelector
-              profiles={profilesVM.profiles}
-              selectedProfile={profilesVM.selectedProfile}
-              onProfileChange={profilesVM.selectProfile}
-            />
+            <ProfileSelector />
             <WindowControls vm={windowVM} />
           </>
         }

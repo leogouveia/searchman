@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
 import { BrowserProfile } from "../../../domain/browser-profile";
+import { useProfilesStore } from "../stores/profiles.store";
 
 /**
- * Manages browser profile discovery and selection.
- *
- * Exposes the presentation state and operations required
- * by views that interact with browser profiles.
+ * Coordinates browser profile discovery and selection.
  */
 export function useProfilesViewModel() {
-  const [profiles, setProfiles] = useState<BrowserProfile[]>([]);
+  const profiles = useProfilesStore((state) => state.profiles);
 
-  const [selectedProfile, setSelectedProfile] = useState<BrowserProfile | null>(
-    null,
+  const selectedProfile = useProfilesStore((state) => state.selectedProfile);
+
+  const setDiscoveredProfiles = useProfilesStore(
+    (state) => state.setDiscoveredProfiles,
   );
+
+  const selectProfile = useProfilesStore((state) => state.setSelectedProfile);
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,6 +26,8 @@ export function useProfilesViewModel() {
      * Loads the available profiles through the Searchman API.
      */
     async function loadProfiles(): Promise<void> {
+      setIsLoading(true);
+      setError(null);
       try {
         const discovered = await window.searchman.discoverProfiles();
 
@@ -31,12 +35,11 @@ export function useProfilesViewModel() {
           return;
         }
 
-        setProfiles(discovered);
+        // Prefer a default profile, otherwise the first one.
+        const defaultProfile =
+          discovered.find((p) => p.isDefault) ?? discovered[0] ?? null;
 
-        // Prefer a default profile, otherwise use the first one.
-        setSelectedProfile(
-          discovered.find((p) => p.isDefault) ?? discovered[0] ?? null,
-        );
+        setDiscoveredProfiles(discovered, defaultProfile);
       } catch (error) {
         if (active) {
           setError(
@@ -52,19 +55,19 @@ export function useProfilesViewModel() {
       }
     }
 
-    loadProfiles();
+    void loadProfiles();
 
     // Ignore pending responses after the component unmounts.
     return () => {
       active = false;
     };
-  }, []);
+  }, [setDiscoveredProfiles]);
 
   return {
     profiles,
     selectedProfile,
     isLoading,
     error,
-    selectProfile: setSelectedProfile,
+    selectProfile,
   };
 }

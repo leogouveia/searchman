@@ -5,6 +5,7 @@ import {
   SelectionEvents,
 } from "@fluentui/react-components";
 import { BrowserProfile } from "../../../domain/browser-profile";
+import { useProfilesStore } from "../stores/profiles.store";
 
 interface ProfileSelectorProps {
   profiles: BrowserProfile[];
@@ -12,11 +13,11 @@ interface ProfileSelectorProps {
   onProfileChange: (profile: BrowserProfile) => void;
 }
 
-export default function ProfileSelector({
-  profiles,
-  selectedProfile,
-  onProfileChange,
-}: ProfileSelectorProps) {
+export default function ProfileSelector() {
+  const profiles = useProfilesStore((state) => state.profiles);
+  const selectedProfile = useProfilesStore((state) => state.selectedProfile);
+  const onProfileChange = useProfilesStore((state) => state.setSelectedProfile);
+
   const handleOptionSelect = (
     _event: SelectionEvents,
     data: OptionOnSelectData,

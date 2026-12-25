@@ -6,6 +6,8 @@ import type {
   SearchEngine,
   NewSearchEngine,
 } from "../../../domain/search-engine";
+import { useProfilesStore } from "../stores/profiles.store";
+import { useEnginesStore } from "../stores/engines.store";
 
 /**
  * Represents the original and draft search engines
@@ -21,7 +23,8 @@ interface EngineLoadResult {
 /**
  * Manages search engine loading, selection and pending changes.
  */
-export function useEnginesViewModel(profile: BrowserProfile | null) {
+export function useEnginesViewModel() {
+  const profile = useProfilesStore((state) => state.selectedProfile);
   const [result, setResult] = useState<EngineLoadResult | null>(null);
 
   const [selectedEngineId, setSelectedEngineId] = useState<string | null>(null);
@@ -30,7 +33,9 @@ export function useEnginesViewModel(profile: BrowserProfile | null) {
     null,
   );
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const searchQuery = useEnginesStore((state) => state.searchQuery);
+
+  const setSearchQuery = useEnginesStore((state) => state.setSearchQuery);
 
   /**
    * Reload engines whenever the selected profile changes.
